@@ -63,7 +63,7 @@ class Settings(BaseSettings):
     # Format: [(max_voxels, num_candidates), ...]
     # Reads as: "if voxels <= max_voxels, use num_candidates"
     candidate_ranges: list[tuple[int, int]] = Field(default=[
-        (15000, 4),    # 0-15k voxels → 4 candidates
+        # (15000, 4),    # 0-15k voxels → 4 candidates
         (25000, 3),    # 15k-25k voxels → 3 candidates
         (50000, 2),    # 25k-50k voxels → 2 candidates
         # Above 50k → 1 candidate (uses last value)
@@ -74,8 +74,8 @@ class Settings(BaseSettings):
     # Format: [(max_voxels, timeout_seconds), ...]
     # Reads as: "if voxels <= max_voxels, use timeout_seconds"
     timeout_ranges: list[tuple[int, int]] = Field(default=[
-        (15000, 26),   # 0-25k voxels → 28 seconds timeout
-        (25000, 25.5),   # 0-25k voxels → 28 seconds timeout
+        # (15000, 26),   # 0-25k voxels → 28 seconds timeout
+        (25000, 26),   # 0-25k voxels → 28 seconds timeout
         (50000, 25),   # 0-25k voxels → 28 seconds timeout
 
 
